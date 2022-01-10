@@ -80,6 +80,58 @@ module unload craype-hugepages2M
    python setup.py build --mpicc=cc --mpicxx=CC --mpifort=ftn --mpif90=ftn --mpif77=ftn --mpild=cc
    python setup.py install
    ```
-5. In building VMEC python extension, we make use of cmake 
 
 ## Compiling
+1. Edit the `cmake_config_file.json` in the VMEC root directory and set it as 
+   ```
+   {
+       "cmake_args": [
+           "-DNETCDF_INC_PATH=/opt/cray/pe/netcdf-hdf5parallel/4.6.3.2/INTEL/19.0/include",
+           "-DNETCDF_LIB_PATH=/opt/cray/pe/netcdf-hdf5parallel/4.6.3.2/INTEL/19.0/lib",
+           "-DSCALAPACK_LIB_DIR=/opt/cray/pe/libsci/19.06.1/INTEL/16.0/x86_64/lib",
+           "-DSCALAPACK_LIB_NAME=sci_intel_mpi",
+           "-DCMAKE_C_COMPILER=/opt/cray/pe/craype/2.6.2/bin/cc",
+           "-DCMAKE_CXX_COMPILER=/opt/cray/pe/craype/2.6.2/bin/CC",
+           "-DCMAKE_Fortran_COMPILER=/opt/cray/pe/craype/2.6.2/bin/ftn",
+           "-DBLAS_LIBRARIES=/opt/cray/pe/libsci/19.06.1/INTEL/16.0/x86_64/lib/libsci_intel.so",
+           "-DLAPACK_LIBRARIES=/opt/cray/pe/libsci/19.06.1/INTEL/16.0/x86_64/lib/libsci_intel.so"
+       ]
+   }
+   ```
+   You can notice that environment variable `CRAY_NETCDF_HDF5PARALLEL_PREFIX` is equal to `/opt/cray/pe/netcdf-hdf5parallel/4.6.3.2/INTEL/19.0` and cmake variables `NETCDF_INC_PATH` and `NETCDF_LIB_PATH` are set to `$CRAY_NETCDF_HDF5PARALLEL_PREFIX/include` and `$CRAY_NETCDF_HDF5PARALLEL_PREFIX/lib` respectively. Similarly, `CRAY_LIBSCI_PREFIX_DIR` is used to define the cmake variables `SCALAPACK_LIB_DIR`, `BLAS_LIBRARIES`, and `LAPACK_LIBRARIES`.
+2. Build VMEC wheel
+   ```
+   python setup.py wheel
+   ```
+3. Install VMEC wheel
+   ```
+   cd dist
+   pip install vmec*.whl
+   cd ..
+   ```
+
+### Testing
+1. Change to `python/tests` directory from the root VMEC directory.
+   ```
+   cd python/tests
+   ```
+2. Use the below slurm script to run `test_simple.py`.
+   ```
+   #!/bin/bash
+   #SBATCH --qos=debug
+   #SBATCH --time=5
+   #SBATCH --nodes=1
+   #SBATCH --ntasks-per-node=1
+   #SBATCH --constraint=haswell
+
+   module load PrgEnv-intel/6.0.5 cray-netcdf-hdf5parallel
+   module unload craype-hugepages2M
+   module load python
+   
+   echo `module list`
+   source activate intel_pe
+   srun python test_simple.py
+   ```
+3. After the job is completed, which takes a minute, a new file `slurm-xxxxxx.out`, where `xxxxxx` is some number, is created. Its output show successfully completed test runs.
+
+
