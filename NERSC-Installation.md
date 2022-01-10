@@ -52,18 +52,18 @@ module unload craype-hugepages2M
    ```
 
 ### Conda virtual environment
-1. Create a new conda virtual environment. Here, we are going to use the name `intel_pe` denoting that we are using intel programming environment with python v3.8.
+1. Create a new conda virtual environment. Here, we are going to use the name `intel_py38` denoting that we are using intel programming environment with python v3.8.
    ```
-   conda create -n intel_pe python=3.8
+   conda create -n intel_py38 python=3.8
    ```
 2. After the conda virtual environment is created, activate the virtual environment, by running
    ```
-   source activate intel_pe
+   source activate intel_py38
    ```
    ---
    **NOTE**
 
-   Please note that this command differs from the standard `conda activate intel_pe` used to activate conda virtual environments.
+   Please note that this command differs from the standard `conda activate intel_py38` used to activate conda virtual environments.
 
    ---
 3. Install the prerequisite python packages. One of the packages, `mpi4py`, needs special handling, which will be explained in the next step.
@@ -129,13 +129,13 @@ module unload craype-hugepages2M
    module load python
    
    echo `module list`
-   source activate intel_pe
+   source activate intel_py38
    srun python test_simple.py
    ```
    Store it to a file, lets call `vmec_test.slrm`. Then submit the job using the command
    ```
    sbatch vmec_test.slrm
    ```
-3. After the job is completed, which takes a minute, a new file `slurm-xxxxxx.out`, where `xxxxxx` is some number, is created. Its output should show successfully completed test runs.
+3. After the job is completed, which takes less than a minute to run, a new file `slurm-xxxxxx.out`, where `xxxxxx` is some number, is created. Its output should show successfully completed test runs.
 
 
