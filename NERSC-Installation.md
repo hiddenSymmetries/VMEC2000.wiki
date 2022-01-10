@@ -132,6 +132,10 @@ module unload craype-hugepages2M
    source activate intel_pe
    srun python test_simple.py
    ```
-3. After the job is completed, which takes a minute, a new file `slurm-xxxxxx.out`, where `xxxxxx` is some number, is created. Its output show successfully completed test runs.
+   Store it to a file, lets call `vmec_test.slrm`. Then submit the job using the command
+   ```
+   sbatch vmec_test.slrm
+   ```
+3. After the job is completed, which takes a minute, a new file `slurm-xxxxxx.out`, where `xxxxxx` is some number, is created. Its output should show successfully completed test runs.
 
 
