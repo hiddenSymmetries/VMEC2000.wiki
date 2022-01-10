@@ -30,6 +30,10 @@ module unload craype-hugepages2M
    ```
    module swap PrgEnv-intel PrgEnv-gnu
    ```
+   We would like to export some environment variables, so the build tools can pick the right compilers. Execute:
+   ```bash
+   export CC=cc CXX=CC F77=ftn FC=ftn LD=cc
+   ```
 2. cray-libsci module is loaded by default. To know the location of the math libraries, run the following command
    ```
    env | grep CRAY_LIBSCI_PREFIX_DIR
