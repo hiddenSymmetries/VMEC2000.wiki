@@ -1,13 +1,28 @@
 # Cori
 ## Overview
 
-Cori provides three programming environments based on Cray, intel, and gnu compilers. These programming environments are available through the `PrgEnv-cray`, `PrgEnv-intel`, `PrgEnv-gnu` modules respectively. Before using them, one has to load the modules. You can further select a specific version by using version selector when loading these modules. The programming environment provides compiler wrappers that include MPI and also has other libraries built into the wrappers. The C, C++, and Fortran compiler wrappers are cc, CC, and ftn respectively no matter what programming environment is loaded. The underlying compiler modules are loaded automatically. We need couple more modules to compile VMEC. The module `cray/libsci` provides math libraries. The other module required is `cray-netcdf-hdf5parallel`. The following modules are loaded by default on cori.
-
+Cori provides three programming environments based on Cray, intel, and gnu compilers. These programming environments are available through the `PrgEnv-cray`, `PrgEnv-intel`, `PrgEnv-gnu` modules respectively. Before using them, one has to load the modules. You can further select a specific version by using version selector when loading these modules. The programming environment provides compiler wrappers that include MPI and also has other libraries built into the wrappers. The C, C++, and Fortran compiler wrappers are cc, CC, and ftn respectively no matter what programming environment is loaded. The underlying compiler modules are loaded automatically. We need couple more modules to compile VMEC. The module `cray-libsci` provides math libraries. The other module required is `cray-netcdf-hdf5parallel`. The following modules are loaded by default on cori.
+```> module list
+Currently Loaded Modulefiles:
+  1) modules/3.2.11.4                                 12) gni-headers/5.0.12.0-7.0.1.1_6.46__g3b1768f.ari
+  2) altd/2.0                                         13) xpmem/2.2.20-7.0.1.1_4.28__g0475745.ari
+  3) darshan/3.2.1                                    14) job/2.2.4-7.0.1.1_3.55__g36b56f4.ari
+  4) craype-network-aries                             15) dvs/2.12_2.2.167-7.0.1.1_17.11__ge473d3a2
+  5) intel/19.0.3.199                                 16) alps/6.6.58-7.0.1.1_6.30__g437d88db.ari
+  6) craype/2.6.2                                     17) rca/2.2.20-7.0.1.1_4.74__g8e3fb5b.ari
+  7) cray-libsci/19.06.1                              18) atp/2.1.3
+  8) udreg/2.3.2-7.0.1.1_3.61__g8175d3d.ari           19) PrgEnv-intel/6.0.5
+  9) ugni/6.0.14.0-7.0.1.1_7.63__ge78e5b0.ari         20) craype-haswell
+ 10) pmi/5.0.14                                       21) cray-mpich/7.7.10
+ 11) dmapp/7.1.1-7.0.1.1_4.72__g38cf134.ari           22) craype-hugepages2M
+```
 ---
 **NOTE**
 
-Place holder
-
+Module `craype-hugepages2M` raises weird errors for python code execution on cori. So unload it before building any python extension by running
+```
+module unload craype-hugepages2M
+```
 ---
 ## Preliminaries
 ### Modules
@@ -15,9 +30,9 @@ Place holder
 ```
 module swap PrgEnv-intel PrgEnv-gnu
 ```
-2. libsci module is loaded by default. To know the location of the math libraries, run the following command
+2. cray-libsci module is loaded by default. To know the location of the math libraries, run the following command
 ```
-env 2>&1 | grep CRAY_LIBSCI_PREFIX
+env | grep CRAY_LIBSCI_PREFIX_DIR
 ```
 3. `cray-netcdf-hdf5parallel` module can be loaded with the command 
 ```
@@ -25,7 +40,7 @@ module load cray-netcdf-hdf5parallel
 ```
 After loading the module, the location of the netcdf libraries can be found by running
 ```
-env 2>&1 | grep CRAY_NETCDF_HDF5PARALLEL
+env  | grep CRAY_NETCDF_HDF5PARALLEL_PREFIX
 ```
 4. Load the anaconda virtual environment by running
 ```
@@ -51,7 +66,16 @@ Please note that this command differs from the standard `conda activate intel_pe
 ```
 pip install numpy, scipy, cmake, ninja, f90wrap
 ```
-4. 
-4. In building VMEC python extension, we make use of cmake 
+4. Instead of using `pip install` command, we compile and install `mpi4py` in two steps. First download `mpi4py` source code and switch to the `mpi4py` root directory.
+```
+git clone https://github.com/mpi4py/mpi4py.git
+cd mpi4py
+```
+Then build and install with the commands
+```
+python setup.py build --mpicc=cc --mpicxx=CC --mpifort=ftn --mpif90=ftn --mpif77=ftn --mpild=cc
+python setup.py install
+```
+5. In building VMEC python extension, we make use of cmake 
 
 ## Compiling
