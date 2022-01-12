@@ -68,7 +68,7 @@ module unload craype-hugepages2M
    ---
 3. Install the prerequisite python packages. One of the packages, `mpi4py`, needs special handling, which will be explained in the next step.
    ```
-   pip install numpy scipy cmake ninja f90wrap
+   pip install numpy scipy cmake ninja f90wrap scikit-build
    ```
 4. Instead of using `pip install` command, we compile and install `mpi4py` in two steps. First download `mpi4py` source code and switch to the `mpi4py` root directory.
    ```
