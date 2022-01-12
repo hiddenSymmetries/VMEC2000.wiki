@@ -101,7 +101,7 @@ module unload craype-hugepages2M
    You can notice that environment variable `CRAY_NETCDF_HDF5PARALLEL_PREFIX` is equal to `/opt/cray/pe/netcdf-hdf5parallel/4.6.3.2/INTEL/19.0` and cmake variables `NETCDF_INC_PATH` and `NETCDF_LIB_PATH` are set to `$CRAY_NETCDF_HDF5PARALLEL_PREFIX/include` and `$CRAY_NETCDF_HDF5PARALLEL_PREFIX/lib` respectively. Similarly, `CRAY_LIBSCI_PREFIX_DIR` is used to define the cmake variables `SCALAPACK_LIB_DIR`, `BLAS_LIBRARIES`, and `LAPACK_LIBRARIES`.
 2. Build VMEC wheel
    ```
-   python setup.py wheel
+   python setup.py bdist_wheel
    ```
 3. Install VMEC wheel
    ```
